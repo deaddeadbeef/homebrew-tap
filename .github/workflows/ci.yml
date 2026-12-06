@@ -1,0 +1,43 @@
+name: Cask CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-macos-cask:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Register local checkout as deaddeadbeef/homebrew-tap
+        run: |
+          set -euo pipefail
+          TAP_PARENT="$(brew --repository)/Library/Taps/deaddeadbeef"
+          mkdir -p "$TAP_PARENT"
+          rm -rf "$TAP_PARENT/homebrew-tap"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_PARENT/homebrew-tap"
+          brew trust deaddeadbeef/tap
+
+      - name: Lint and inspect cask metadata
+        run: |
+          set -euo pipefail
+          brew style Casks/oxidenes.rb
+          brew info --cask --json=v2 deaddeadbeef/tap/oxidenes >/dev/null
+
+      - name: Install and verify OxideNES.app and CLI
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -nE 's/^[[:space:]]*version[[:space:]]+"([^"]+)".*/\1/p' Casks/oxidenes.rb | head -n1)"
+          brew install --cask deaddeadbeef/tap/oxidenes
+          test -d /Applications/OxideNES.app
+          if xattr -r /Applications/OxideNES.app | grep -q "com.apple.quarantine"; then
+            echo "com.apple.quarantine still present on /Applications/OxideNES.app" >&2
+            exit 1
+          fi
+          codesign --verify --deep --strict /Applications/OxideNES.app
+          /Applications/OxideNES.app/Contents/MacOS/oxidenes --version | grep -F "$VERSION"
+          oxidenes --version | grep -F "$VERSION"
+          brew uninstall --cask deaddeadbeef/tap/oxidenes
