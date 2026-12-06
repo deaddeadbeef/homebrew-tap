@@ -1,9 +1,9 @@
 cask "oxidenes" do
   version "0.3.53"
+  sha256 arm:          "e65d85dde60bfcfa3740e63facc5489d0ee036462b0b451e86be35efa88c9b91",
+         x86_64_linux: "3d136398f500521f08c8c54577fad87bdeba95455fdb87c6b2e6f1464dac6093"
 
   on_macos do
-    sha256 "e65d85dde60bfcfa3740e63facc5489d0ee036462b0b451e86be35efa88c9b91"
-
     url "https://github.com/deaddeadbeef/OxideNES/releases/download/v#{version}/OxideNES-macos-arm64.dmg"
 
     depends_on arch: :arm64
@@ -17,14 +17,10 @@ cask "oxidenes" do
           must_succeed: false
     end
   end
-
   on_linux do
-    sha256 "3d136398f500521f08c8c54577fad87bdeba95455fdb87c6b2e6f1464dac6093"
-
     url "https://github.com/deaddeadbeef/OxideNES/releases/download/v#{version}/oxidenes-linux-x64"
 
     depends_on arch: :x86_64
-
     container type: :naked
 
     binary "oxidenes-linux-x64", target: "oxidenes"

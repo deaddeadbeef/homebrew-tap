@@ -59,10 +59,10 @@ def resolve_asset_sha256(assets: list[dict[str, Any]], asset_name: str) -> str:
 def render_cask(version: str, macos_sha256: str, linux_sha256: str) -> str:
     return f'''cask "oxidenes" do
   version "{version}"
+  sha256 arm:          "{macos_sha256}",
+         x86_64_linux: "{linux_sha256}"
 
   on_macos do
-    sha256 "{macos_sha256}"
-
     url "https://github.com/{REPO}/releases/download/v#{{version}}/{MACOS_ASSET}"
 
     depends_on arch: :arm64
@@ -76,14 +76,10 @@ def render_cask(version: str, macos_sha256: str, linux_sha256: str) -> str:
           must_succeed: false
     end
   end
-
   on_linux do
-    sha256 "{linux_sha256}"
-
     url "https://github.com/{REPO}/releases/download/v#{{version}}/{LINUX_ASSET}"
 
     depends_on arch: :x86_64
-
     container type: :naked
 
     binary "{LINUX_ASSET}", target: "oxidenes"
