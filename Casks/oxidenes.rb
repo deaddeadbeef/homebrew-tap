@@ -1,7 +1,7 @@
 cask "oxidenes" do
-  version "0.3.76"
-  sha256 arm:          "d3184b448ddb71863a5cab43e83b2e7170f09320a73f8ec2788c93d7558035b2",
-         x86_64_linux: "2543701ab1a040b9a8a096b1694728ac68b7b1f0cdc9ce7ae25c66927ac1211d"
+  version "0.3.77"
+  sha256 arm:          "5027cbda52d9f193f15030d7e0cb56830a2fcfc7b1feafb57a14564aae3dd37d",
+         x86_64_linux: "3b15c4b5d76027174d54eadb730aabcd5cb8d5790e21dca1d939fb51146ae75d"
 
   on_macos do
     url "https://github.com/deaddeadbeef/OxideNES/releases/download/v#{version}/OxideNES-macos-arm64.dmg"
